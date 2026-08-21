@@ -1,0 +1,141 @@
+<html>
+ <head>
+    <title>OUR TLE WEBPAGE</title>
+ </head>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+<body>
+<hr>
+
+<div class="members-section">
+<h1>!!!Our Amazing Spectacular Members!!!</h1>
+<div class="member-slider">
+   
+    <div class="member-card active">
+            <img src="leader.jpg">
+            <h2>Christopher Kyle V. Aquino</h2>
+            <p>Info provider for SCI, CL and AP</p>
+            <p>editor for AP action plan </p>
+            <p> Science infographic editor</p>
+            <p>English script writer</p>
+    </div>
+
+<div class="member-card">
+            <img src="hacker.jpg">
+            <h2>Ian Jacob G. Baluyut ᵃᵐⁱᵍᵒ ᵈᵉ ᶠʳᵃⁿᵏˡⁱⁿ</h2>
+            <p>Website Coder</p>
+            <p>Info Provider for AP and SCI</p>
+    </div>
+
+        <div class="member-card">
+            <img src="abcd.jpg">
+            <h2>Uziah Abcde S. Baluyut</h2>
+            <p>Info provider for AP, CL, and SCI</p>
+            <p>English script writer</p>
+    </div>
+
+        <div class="member-card">
+            <img src="hanz.png">
+            <h2>Zaijan Hans D. Basilio</h2>
+            <p>Info provider for AP, CL, and SCI</p>
+            <p>English script writer</p>
+        </div>
+
+        <div class="member-card">
+            <img src="reen.jpg">
+            <h2>Princess Kaireen E. Corcuera</h2>
+            <p>Info provider for AP, CL, and SCI</p>
+            <p>English script writer</p>
+        </div>
+
+        <div class="member-card">
+            <img src="mats.jpg">
+            <h2>Matilda S. Respicio</h2>
+            <p>Info provider for AP, CL, and SCI</p>
+            <p> Science infographic editor</p>
+            <p>English script writer</p>
+        </div>
+        <button class="slider-btn prev" onclick="previousMember()">‹</button>
+        <button class="slider-btn next" onclick="nextMember()">›</button>
+    </div>
+
+<div class="subject-grid">
+        <a href="sciz/index.html" class="subject-card science">
+            <h2>Science</h2>
+            <p>Chemical Safety Kit</p>
+        </a>
+
+        <a href="mathz/index.html" class="subject-card math">
+            <h2>Math</h2>
+            <p>20 participant statistical reivews</p>
+        </a>
+
+        <a href="engz/index.html" class="subject-card english">
+            <h2>English</h2>
+            <p>Screenplay Script</p>
+        </a>
+
+        <a href="APZ/index.html" class="subject-card ap">
+            <h2>AP</h2>
+            <p>Environmental Awareness Action-Plan</p>
+        </a>
+
+        <a href="CL/index.html" class="subject-card cve">
+            <h2>CVE</h2>
+            <p>Life of St. Dominic De Guzman</p>
+        </a>
+    </div>
+</div>
+
+<script>
+const members = document.querySelectorAll(".member-card");
+let currentMember = 0;
+function showMembers() {
+    members.forEach((member, index) => {
+        member.className = "member-card";
+        let position = index - currentMember;
+        if (position === 0) {
+            member.classList.add("active");
+        }
+        
+        else if (position === -1 || position === 5) {
+            member.classList.add("left");
+        }
+        
+        else if (position === 1 || position === -5) {
+            member.classList.add("right");
+        }
+        
+        else if (position === -2 || position === 4) {
+            member.classList.add("far-left");
+        }
+        
+        else if (position === 2 || position === -4) {
+            member.classList.add("far-right");
+        }
+        
+        else {
+            member.classList.add("hidden");
+        }
+    });
+}
+function nextMember() {
+    currentMember++;
+    if (currentMember >= 6) {
+        currentMember = 0;
+    }
+
+    showMembers();
+}
+function previousMember() {
+    currentMember--;
+    if (currentMember < 0) {
+        currentMember = 5;
+    }
+    showMembers();
+}
+showMembers();
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+body {
+     width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-image: url("loki.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.members-section {
+    width: 85%;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.members-section h1 {
+    text-align: center;
+    color: #5acf5a;
+    font-family: "Sekuya";
+    margin-bottom: 20px;
+}
+
+.member-slider {
+    width: 100%;
+    height: 360px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.member-card {
+    width: 190px;
+    height: 367px;
+    position: absolute;
+    background: rgb(22, 77, 26);
+    border: 4px solid #74ce79;
+    border-radius: 18px;
+    padding: 12px;
+    box-sizing: border-box;
+    text-align: center;
+    transition: 0.5s ease;
+    opacity: 0;
+}
+
+.member-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.member-card h2 {
+    color: #b2ec7b;
+    margin: 8px 0 4px;
+    font-size: 18px;
+}
+
+.member-card p {
+    color: bisque;
+    margin: 5px 0;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.member-card.active {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    z-index: 5;
+}
+
+.member-card.left {
+    opacity: 0.7;
+    transform: translateX(-210px) rotateY(25deg) scale(0.85);
+    z-index: 3;
+}
+
+.member-card.right {
+    opacity: 0.7;
+    transform: translateX(210px) rotateY(-25deg) scale(0.85);
+    z-index: 3;
+}
+
+.member-card.far-left {
+    opacity: 0.3;
+    transform: translateX(-350px) rotateY(35deg) scale(0.7);
+    z-index: 1;
+}
+
+.member-card.far-right {
+    opacity: 0.3;
+    transform: translateX(350px) rotateY(-35deg) scale(0.7);
+    z-index: 1;
+}
+
+.member-card.hidden {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #74ce79;
+    border-radius: 50%;
+    background: #164d24;
+    color: #b2ec7b;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.slider-btn:hover {
+    background: #74ce79;;
+    color: white;
+}
+
+.prev {
+    left: 8%;
+}
+
+.next {
+    right: 8%;
+}   
+
+.subject-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    width: 85%;
+    margin: 121px auto 40px;
+    z-index: 1;
+}
+
+.subject-grid::before {
+    content: "";
+    position: absolute;
+    top: -45px;
+    left: 5%;
+    width: 90%;
+    height: 6px;
+    background: #74ce79;
+    border-radius: 10px;
+    z-index: -1;
+}
+
+.subject-grid::after {
+    content: "";
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    width: 7px;
+    height: 120px;
+    background: #74ce79;
+    border-radius: 10px;
+    transform: translateX(-50%);
+    z-index: -1;
+}
+
+.subject-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    background: #164d24;
+    border: 4px solid #74ce79;
+    border-radius: 18px;
+    padding: 22px 12px;
+    text-align: center;
+    color: white;
+    transition: 0.3s ease;
+}
+
+
+.subject-card::before {
+    content: "";
+    position: absolute;
+    top: -48px;
+    left: 50%;
+    width: 6px;
+    height: 48px;
+    background: #b6df55 ;
+    border-radius: 10px;
+    transform: translateX(-50%);
+    z-index: -1;
+    transition: 0.3s ease;
+}
+
+.subject-card.science::before{
+    top: -45px;
+    height: 45px;
+    background: #74ce79;
+}
+
+.subject-card.math::before {
+    top: -45px;
+    height: 45px;
+    background: #74ce79;
+}
+
+.subject-card.english::before {
+    top: -45px;
+    height: 45px;
+    background: #74ce79;
+}
+
+.subject-card.ap::before {
+    top: -45px;
+    height: 45px;
+    background: #74ce79;
+}
+
+.subject-card.cve::before {
+    top: -45px;
+    height: 45px;
+    background: #74ce79;
+}
+
+.subject-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25); 
+}
+.subject-card h2 {
+    margin: 5px 0 10px;
+    color: #b9e8bd;
+    font-size: 20px;
+}
+
+.subject-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #e5f5e6;
+}
+.subject-card.science {
+    background: #194919;
+    border-color: #b6df55;
+}
+
+.subject-card.science h2 {
+    color: #e4f6a2;
+}
+
+.subject-card.math {
+    background: #f8df8a;
+    border-color: #c9b83f;
+}
+
+.subject-card.math h2 {
+    color: #171717;
+}
+
+.subject-card.english {
+    background: #063d2a;
+    border-color: #18d95c;
+}
+
+.subject-card.english h2 {
+    color: #75ff8a;
+}
+
+.subject-card.ap {
+    background: #174b4a;
+    border-color: #1674a5;
+}
+
+.subject-card.ap h2 {
+    color: #5fdcff;
+}
+
+.subject-card.cve {
+    background: #061d5c;
+    border-color: #397bd6;
+}
+
+.subject-card.cve h2 {
+    color: #d1ddff;
+}
+
+.subject-card h2 {
+    margin: 5px 0 10px;
+    font-size: 20px;
+}
+
+.subject-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #e5f5e6;
+}
+
+.subject-card.science:hover::before {
+    background: #b6df55;
+}
+
+.subject-card.math:hover::before {
+    background: #c9b83f;
+}
+
+.subject-card.english:hover::before {
+    background: #18d95c;
+}
+
+.subject-card.ap:hover::before {
+    background: #1674a5;
+}
+
+.subject-card.cve:hover::before {
+    background: #397bd6;
+}
